@@ -7,20 +7,16 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import ThemeToggle from "./ThemeToggle";
+import { SOCIAL as PROFILES } from "@/lib/site";
 
-// TODO: real social profile URLs from Curengo (same placeholders as the footer)
 const SOCIAL = [
-  { label: "LinkedIn", href: "#", icon: <><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></> },
-  { label: "Instagram", href: "#", icon: <><rect x="2" y="2" width="20" height="20" rx="5" /><circle cx="12" cy="12" r="4" /><path d="M17.5 6.5h.01" /></> },
-  { label: "YouTube", href: "#", icon: <><path d="M2.5 17a24 24 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.6 49.6 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24 24 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.6 49.6 0 0 1-16.2 0A2 2 0 0 1 2.5 17" /><path d="m10 15 5-3-5-3z" /></> },
+  { label: "LinkedIn", href: PROFILES.linkedin, icon: <><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></> },
+  { label: "Instagram", href: PROFILES.instagram, icon: <><rect x="2" y="2" width="20" height="20" rx="5" /><circle cx="12" cy="12" r="4" /><path d="M17.5 6.5h.01" /></> },
 ];
 
 const NAV = [
-  { href: "/platform", label: "Platform" },
-  { href: "/solutions", label: "Solutions" },
-  { href: "/abdm", label: "ABDM" },
-  { href: "/pricing", label: "Pricing" },
   { href: "/about", label: "About" },
+  { href: "/pricing", label: "Pricing" },
   { href: "/book-a-demo", label: "Contact", mobileOnly: true }, // phones/tablets menu only
 ];
 
@@ -146,6 +142,8 @@ export default function Header() {
               <a
                 key={s.label}
                 href={s.href}
+                target="_blank"
+                rel="noopener noreferrer"
                 aria-label={s.label}
                 className="cta-soft grid size-12 place-items-center rounded-full border border-white/25 text-white no-underline"
               >
@@ -158,7 +156,6 @@ export default function Header() {
         </nav>
 
         <div className="flex items-center gap-3 max-[1000px]:ml-auto max-[420px]:gap-2">
-          <ThemeToggle onDark={onDark} />
           <Link
             href="/book-a-demo"
             data-on-dark={onDark || undefined}
@@ -168,6 +165,7 @@ export default function Header() {
           >
             Book a Demo
           </Link>
+          <ThemeToggle onDark={onDark} />
           <button
             type="button"
             aria-label="Menu"

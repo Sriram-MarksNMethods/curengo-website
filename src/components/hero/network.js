@@ -1,9 +1,9 @@
 // The care network behind the home hero: roles on an octagon around the headline, a soft light that
-// wanders along the lines, a split-flap board, and the goal cards that re-arrange the network.
+// wanders along the lines, and the goal cards that re-arrange the network.
 // Ported from the approved prototype (behaviour modelled on the docs.abdm.gov.in hero).
 // startNetwork() is called by Hero.tsx once the markup is on the page; it returns a cleanup function.
 
-import { HOME, ICONS, INTENTS, LINES, ROLES } from './network-data';
+import { ICONS, INTENTS, ROLES } from './network-data';
 
 export function startNetwork() {
   let stopped = false;
@@ -28,53 +28,6 @@ export function startNetwork() {
   const key = (a, b) => 8 * Math.min(a, b) + Math.max(a, b);
   const roleOf = (intent, id) => intent.primary.includes(id) ? 'primary' : intent.context.includes(id) ? 'context' : 'background';
 
-  /* ---------- split-flap board ---------- */
-  const flapRow = document.getElementById('flapRow'), flapLabel = document.querySelector('.flap__label');
-  // Every line the board can show. Desktop: one row wide enough for the longest. Phones: two rows (each line split
-  // between words), so the letters can be about twice the size in the narrow room inside the octagon.
-  const ALL = [HOME, ...Object.values(LINES).flat(), ...Object.values(INTENTS).flatMap(i => i.stages.map(s => s.line))];
-  const halves = t => {                                                     // the word break that keeps the longer half shortest
-    const words = t.split(' '); let best = [t, ''];
-    for (let i = 1; i < words.length; i++) {
-      const a = words.slice(0, i).join(' '), b = words.slice(i).join(' ');
-      if (Math.max(a.length, b.length) < Math.max(best[0].length, best[1].length)) best = [a, b];
-    }
-    return best;
-  };
-  const CELLS = Math.max(...ALL.map(t => t.length));                        // cells in the one-row board
-  const HALF = Math.max(...ALL.flatMap(t => halves(t).map(h => h.length))); // cells per row in the two-row board
-  const twoRows = () => narrow.matches;
-  const centre = (t, n) => (' '.repeat(Math.floor(Math.max(0, n - t.length) / 2)) + t).padEnd(n, ' ').slice(0, n);
-  const fit = t => (twoRows() ? halves(t).map(h => centre(h, HALF)).join('') : centre(t, CELLS)).toUpperCase();
-  const glyph = c => c === ' ' ? '' : c;
-  let shown = HOME, board = '';
-  function buildBoard(){                                                     // (re)creates the cells, e.g. when the layout switches rows
-    board = fit(shown);
-    flapRow.innerHTML = [...board].map(c => `<span class="flap__cell"><span class="flap__face">${glyph(c)}</span></span>`).join('');
-  }
-  buildBoard();
-  function setBoard(text){
-    shown = text;
-    const next = fit(text);
-    if (next === board) return;
-    flapLabel.textContent = text;
-    [...flapRow.children].forEach((cell, i) => {
-      const a = board[i], b = next[i];
-      if (a === b || reduce.matches) { cell.innerHTML = `<span class="flap__face">${glyph(b)}</span>`; return; }
-      const d = `animation-delay:${26 * i}ms`;
-      cell.innerHTML = `<span class="flap__face flap__face--out" style="${d}">${glyph(a)}</span><span class="flap__face flap__face--in" style="${d}">${glyph(b)}</span>`;
-    });
-    board = next;
-  }
-  const lineTurns = {};
-  function boardFor(id){
-    if (id === null) return setBoard(HOME);
-    const l = LINES[id];
-    if (typeof l === 'string') return setBoard(l);
-    lineTurns[id] = (lineTurns[id] || 0) + 1;
-    setBoard(l[(lineTurns[id] - 1) % l.length]);
-  }
-
   /* ---------- nodes ---------- */
   const web = document.getElementById('web'), cv = document.getElementById('cv'), ctx = cv.getContext('2d');
   const curtain = document.getElementById('curtain'), copy = document.getElementById('copy'), nodesNav = document.getElementById('nodes'), disclaimer = document.getElementById('disclaimer');
@@ -96,7 +49,7 @@ export function startNetwork() {
   const out = ROLES.map(() => 0), outTo = ROLES.map(() => 0); // outward push in px
   const circ = ROLES.map(() => 0), circTo = ROLES.map(() => 0); // 0 = on the ring, 1 = on the intent circle
   const startAt = ROLES.map(() => 0);
-  const circle = {radius:0, lift:0}; let circleTo = {radius:0, lift:0};
+  const circle = {radius:0, lift:0, wide:1}; let circleTo = {radius:0, lift:0, wide:1};   // wide: the circle stretched sideways (an oval)
   let pts = [];
 
   function measure(){
@@ -104,8 +57,8 @@ export function startNetwork() {
     W = r.width; H = r.height;
     cv.width = Math.round(W * d); cv.height = Math.round(H * d); ctx.setTransform(d, 0, 0, d, 0, 0);
     // Phones / iPad portrait: a regular octagon (same radius across and down), as wide as the screen allows, with the
-    // board, headline and description in its middle. The stage is sized to the octagon and the goal cards follow right
-    // after it. The text is narrowed to the room between the side icons, and the board's cells shrink to fit that width.
+    // headline in its middle. The stage is sized to the octagon and the goal cards follow right after it.
+    // The headline is narrowed to the room between the side icons.
     const stage = document.getElementById('webStage');
     if (narrow.matches && stage) {
       const labelHalf = 42, textEdge = 84;                                  // half a label beside the side icons; text keeps this far from each side
@@ -113,24 +66,19 @@ export function startNetwork() {
       const half = W / 2 - labelHalf;                                       // middle -> furthest icon centre, across and down
       const inner = W - 2 * textEdge;                                       // width the text may use
       stage.style.height = `${Math.round(topRoom + 2 * half + bottomRoom)}px`;
-      const flap = copy.children[0], title = copy.children[1], lede = copy.children[2], goals = copy.children[3];
-      if (flapRow.children.length !== 2 * HALF) buildBoard();
-      const cellPx = Math.min(14, (inner / HALF - 1) / 0.78);               // two rows of HALF cells, 1px apart
-      Object.assign(flapRow.style, {display:'grid', gridTemplateColumns:`repeat(${HALF}, auto)`, gap:'3px 1px'});
-      [...flapRow.children].forEach(cell => (cell.style.fontSize = `${cellPx}px`));
-      title.style.maxWidth = lede.style.maxWidth = `${inner}px`;
+      const title = copy.querySelector('h1'), goals = copy.lastElementChild;
+      title.style.maxWidth = `${inner}px`;
       copy.style.marginTop = ''; goals.style.marginTop = '';
-      lede.style.marginTop = `${-parseFloat(getComputedStyle(copy).rowGap || '0') + 2}px`;   // the description sits right under the headline (cancels the column gap)
-      const st = stage.getBoundingClientRect(), top0 = flap.getBoundingClientRect().top, hb = lede.getBoundingClientRect().bottom - top0;
+      const st = stage.getBoundingClientRect(), top0 = title.getBoundingClientRect().top, hb = title.getBoundingClientRect().height;
       const middle = st.top + topRoom + half, blockTop = middle - hb / 2;
       copy.style.marginTop = `${Math.round(blockTop - top0)}px`;
       // the goal cards follow just below the octagon
-      goals.style.marginTop = `${Math.round(st.bottom + goalsGap - lede.getBoundingClientRect().bottom)}px`;
+      goals.style.marginTop = `${Math.round(st.bottom + goalsGap - title.getBoundingClientRect().bottom)}px`;
       ring = {cy:Math.round(middle - r.top), x:Math.round(half / N), y:Math.round(half / N)};
       blocks = []; room = {needX:half, needY:half, roomX:half, up:0, down:0};
       ROLES.forEach((_, n) => { ang[n] = angTo[n] = home[n]; });           // every role on its own corner
       web.dataset.mode = 'tall';
-      // lines fade behind the whole text block (board, headline and description)
+      // lines fade behind the headline
       const m = `radial-gradient(48% ${Math.round((hb / H) * 100 * 0.8)}% at 50% ${((blockTop + hb / 2 - r.top) / H) * 100}%, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.5) 70%, #000 100%)`;
       cv.style.maskImage = m; cv.style.webkitMaskImage = m;
       web.dataset.ring = 'clear';
@@ -140,9 +88,6 @@ export function startNetwork() {
     if (web.dataset.mode === 'tall') ROLES.forEach((role, n) => { ang[n] = angTo[n] = home[n]; });   // back from the phone layout
     copy.style.marginTop = ''; [...copy.children].forEach(c => { c.style.marginTop = ''; c.style.maxWidth = ''; });
     if (stage) stage.style.height = '';
-    if (flapRow.children.length !== CELLS) buildBoard();                   // back to one row
-    Object.assign(flapRow.style, {display:'', gridTemplateColumns:'', gap:''});
-    [...flapRow.children].forEach(cell => (cell.style.fontSize = ''));
     cv.style.maskImage = cv.style.webkitMaskImage = '';
     delete web.dataset.mode;
     const c = copy.getBoundingClientRect(), cy = c.top + c.height / 2 - r.top;
@@ -150,7 +95,10 @@ export function startNetwork() {
     const needX = (c.width / 2 + 48) / N, needY = (c.height / 2 + 30) / N, availX = over(W / 2, 48), availY = over(Math.min(cy, H - cy), 30);
     ring = {cy:Math.round(cy), x:Math.round(pick(needX, availX)), y:Math.round(pick(needY, availY))};
     const barBottom = curtain.getBoundingClientRect().top + document.getElementById('siteBar').offsetHeight - r.top;
-    blocks = [...copy.children].map(e => { const b = e.getBoundingClientRect(); return {l:b.left - r.left - W / 2 - 48, r:b.right - r.left - W / 2 + 48, t:b.top - r.top - cy - 30, b:b.bottom - r.top - cy + 30}; });
+    // a re-arranged node keeps its icon and label well clear of the text: 140px either side, 72px above and below
+    // (short screens, where the icons are smaller: 120px and 48px)
+    const padX = H <= 820 ? 120 : 140, padY = H <= 820 ? 48 : 72;
+    blocks = [...copy.children].map(e => { const b = e.getBoundingClientRect(); return {l:b.left - r.left - W / 2 - padX, r:b.right - r.left - W / 2 + padX, t:b.top - r.top - cy - padY, b:b.bottom - r.top - cy + padY}; });
     room = {needX:needX * N, needY:needY * N, roomX:availX * N, up:cy - barBottom - 30 - 12, down:H - cy - 30 - 52};
     web.dataset.ring = availX >= needX && availY >= needY ? 'clear' : 'crowded';
     place();
@@ -161,7 +109,7 @@ export function startNetwork() {
       let x = W / 2 + (ring.x + out[i]) * ux, y = ring.cy + (ring.y + out[i]) * uy;
       if (q >= 5e-4) {
         const a = ang[i] * Math.PI / 180;
-        x = W / 2 + (ring.x + out[i]) * ux * (1 - q) + q * circle.radius * Math.cos(a);
+        x = W / 2 + (ring.x + out[i]) * ux * (1 - q) + q * circle.radius * circle.wide * Math.cos(a);
         y = ring.cy + (ring.y + out[i]) * uy * (1 - q) + q * (circle.lift - circle.radius * Math.sin(a));
       }
       els[i].style.left = x + 'px'; els[i].style.top = y + 'px';
@@ -174,24 +122,29 @@ export function startNetwork() {
     const all = ROLES.map((_, i) => i);
     const prim = all.filter(i => roleOf(intent, ROLES[i].id) === 'primary'), rest = all.filter(i => !prim.includes(i));
     const n = prim.length, step = 360 / Math.max(1, n), {needY, roomX, up, down} = room;
-    const fits = (turn, size, shift) => {
+    // Find a circle for the primaries: inside the hero, clear of the text, and (strict) not in the band just under the
+    // headline. Short or wide screens: stretch it sideways into an oval, as little as needed, before giving up the band rule.
+    const fits = (turn, size, wide, shift, strict) => {
       for (let k = 0; k < n; k++) {
-        const a = (turn - k * step) * Math.PI / 180, x = size * Math.cos(a), y = -size * Math.sin(a) + shift;
-        if (Math.abs(x) > roomX || y < -up || y > down || blocks.some(b => x > b.l && x < b.r && y > b.t && y < b.b) || (y > 0 && y < needY + 32)) return false;
+        const a = (turn - k * step) * Math.PI / 180, x = size * wide * Math.cos(a), y = -size * Math.sin(a) + shift;
+        if (Math.abs(x) > roomX || y < -up || y > down || blocks.some(b => x > b.l && x < b.r && y > b.t && y < b.b) || (strict && y > 0 && y < needY + 32)) return false;
       }
       return true;
     };
     let best = null;
-    [90 % step, (90 + step / 2) % step].forEach((turn, ti) => {
-      for (let size = 160; size <= Math.max(roomX, up + down); size += 4)
-        for (let shift = -240; shift <= 240; shift += 4) {
-          if (!fits(turn, size, shift)) continue;
-          const score = 1e6 * ti + 4 * Math.abs(shift) + Math.abs(size - ring.y);
-          if (!best || score < best.score) best = {turn, size, shift, score};
-        }
-    });
-    best = best || {turn:90 % step, size:Math.min(up, down, roomX), shift:0};
-    circleTo = {radius:best.size, lift:best.shift};
+    [true, false].forEach(strict => [1, 1.15, 1.3, 1.45, 1.6, 1.8].forEach(wide => {
+      if (best) return;
+      [90 % step, (90 + step / 2) % step].forEach((turn, ti) => {
+        for (let size = 160; size <= Math.max(roomX, up + down); size += 4)
+          for (let shift = -240; shift <= 240; shift += 4) {
+            if (!fits(turn, size, wide, shift, strict)) continue;
+            const score = 1e6 * ti + 4 * Math.abs(shift) + Math.abs(size - ring.y);
+            if (!best || score < best.score) best = {turn, size, wide, shift, score};
+          }
+      });
+    }));
+    best = best || {turn:90 % step, size:Math.min(up, down, roomX), wide:1, shift:0};
+    circleTo = {radius:best.size, lift:best.shift, wide:best.wide};
     // rotate primaries the shortest way onto the circle's slots
     let rot = {cost:Infinity, shift:0};
     for (let s = 0; s < n; s++) {
@@ -204,7 +157,7 @@ export function startNetwork() {
     prim.forEach((p, i) => {
       angTo[p] = home[p] + angDiff(home[p], best.turn - ((i + rot.shift) % n) * step);
       circTo[p] = 1; outTo[p] = 0;
-      reach = Math.max(reach, best.size * Math.cos(angTo[p] * Math.PI / 180));
+      reach = Math.max(reach, best.size * best.wide * Math.cos(angTo[p] * Math.PI / 180));
     });
     // everyone else steps aside into a column on the right
     const push = Math.min(W / 2 - 60, reach + 70) / N - ring.x, bottom = Math.min(ring.cy + ring.y * N, H - 90);
@@ -212,7 +165,7 @@ export function startNetwork() {
       const v = Math.max(-N, Math.min(N, (bottom - (rest.length - 1 - i) * 74 - ring.cy) / (ring.y + push)));
       angTo[p] = 180 * Math.atan2(-v, N) / Math.PI; outTo[p] = push; circTo[p] = 0;
     });
-    if (circ.every(q => q < .01)) { circle.radius = best.size; circle.lift = best.shift; }
+    if (circ.every(q => q < .01)) { circle.radius = best.size; circle.lift = best.shift; circle.wide = best.wide; }
     const now = performance.now();
     rest.forEach((p, i) => startAt[p] = now + 110 * i);
     prim.forEach(p => startAt[p] = now + 110 * rest.length + 350);
@@ -225,24 +178,31 @@ export function startNetwork() {
   let pointer = {x:-9999, y:-9999}, movedAt = 0;
   let light = {x:-9999, y:-9999}, legStart = 0, legFrom = HUB, legTo = HUB, pauseUntil = 0, hops = 0, arrived = false;
   let phase = null, phaseAt = 0, lightA = 1;   // wander phases: 'out' (fade where it is) -> 'in' (appear on a role) -> 'move' / 'rest' along the lines
-  let lastNear = -1, pointed = -1, last = 0;
+  let lastNear = -1, last = 0;
   let wanted = null, active = null, intent = null, mix = 0, leaving = false, moving = false;
   let stage = 0, stageAt = 0, stageShown = false, stageNode = -1;
   const routeEdges = new Set(), polygon = new Set();
 
   on(window, 'pointermove', e => { if (touchy()) return; const r = cv.getBoundingClientRect(); pointer = {x:e.clientX - r.left, y:e.clientY - r.top}; movedAt = performance.now(); phase = null; lightA = 1; }, {passive:true});
 
-  let intentTimer = 0;
-  function want(k){
-    clearTimeout(intentTimer);
-    intentTimer = setTimeout(() => { wanted = k; if (k === null) boardFor(null); }, k ? 1500 : 250);
+  // goal cards (mouse/keyboard): the first click re-arranges the network for that goal, a second click on the same
+  // card follows its link. Clicking anywhere else puts the network back. Phones/iPads: a tap just follows the link.
+  const goals = [...document.querySelectorAll('.goal')];
+  let chosen = null;
+  function choose(g){
+    chosen = g;
+    goals.forEach(x => x.toggleAttribute('data-chosen', x === g));
+    wanted = g ? g.dataset.intent : null;
+    document.dispatchEvent(new CustomEvent('hero:goal', {detail:wanted}));   // the goal cards UI follows this (Hero.tsx)
   }
-  document.querySelectorAll('.goal').forEach(g => {
-    on(g, 'pointerenter', () => !touchy() && want(g.dataset.intent));
-    on(g, 'pointerleave', () => want(null));
-    on(g, 'focus', () => !touchy() && want(g.dataset.intent));
-    on(g, 'blur', () => want(null));
+  goals.forEach(g => {
+    on(g, 'click', e => {
+      if (touchy() || g === chosen) return;   // second click: let the link open
+      e.preventDefault();
+      choose(g);
+    });
   });
+  on(document, 'click', e => { if (chosen && !e.target.closest('.goal')) choose(null); });
 
   const nearest = p => { let i = -1, d = Infinity; pts.forEach((q, k) => { const h = Math.hypot(q.x - p.x, q.y - p.y); if (h < d) { d = h; i = k; } }); return {i, d}; };
 
@@ -273,7 +233,7 @@ export function startNetwork() {
       } else if (phase === 'move') {
         const k = Math.min(1, (t - legStart) / 6000), e = glide(k), a = pts[legFrom], b = pts[legTo];
         aim = {x:a.x + (b.x - a.x) * e, y:a.y + (b.y - a.y) * e}; onLine = true;
-        if (k >= .97 && !arrived) { arrived = true; if (!active) boardFor(ROLES[legTo].id); }
+        if (k >= .97 && !arrived) arrived = true;
         if (k >= 1) { phase = 'rest'; pauseUntil = t + 1500; }
       } else if (phase === 'rest') {
         aim = pts[legTo]; onLine = true;
@@ -285,7 +245,6 @@ export function startNetwork() {
       else { const f = 1 - Math.exp(-dt / 140); light = {x:light.x + (aim.x - light.x) * f, y:light.y + (aim.y - light.y) * f}; }
     }
 
-    const near = nearest(light), isNear = near.i >= 0 && near.d <= 76;
 
     // intent switching: enter at once, leave only after the network has settled back
     if (wanted !== active) {
@@ -325,14 +284,11 @@ export function startNetwork() {
       else if (rotating) { out[n] = goal; ang[n] += stepBy(turn, 110); moving = true; }
       else if (ang[n] !== angTo[n] || out[n] !== goal) { ang[n] = angTo[n]; out[n] = goal; moving = true; }
     });
-    if (Math.abs(circle.radius - circleTo.radius) > .5 || Math.abs(circle.lift - circleTo.lift) > .5) {
-      circle.radius += stepBy(circleTo.radius - circle.radius, 450); circle.lift += stepBy(circleTo.lift - circle.lift, 450); moving = true;
+    if (Math.abs(circle.radius - circleTo.radius) > .5 || Math.abs(circle.lift - circleTo.lift) > .5 || Math.abs(circle.wide - circleTo.wide) > .002) {
+      circle.radius += stepBy(circleTo.radius - circle.radius, 450); circle.lift += stepBy(circleTo.lift - circle.lift, 450); circle.wide += stepBy(circleTo.wide - circle.wide, 1.5); moving = true;
     }
     if (moving) place();
 
-    // the board names a role while the pointer is near it (the light is not pulled toward it)
-    if (!idle && isNear && near.i !== pointed) { pointed = near.i; if (!active && !wanted) boardFor(ROLES[near.i].id); }
-    if (!idle && !isNear && pointed !== -2) { pointed = -2; if (!active && !wanted) boardFor(null); }
     const v = light;
     const nv = nearest(v);
     if (nv.i >= 0 && nv.d <= 76 && nv.i !== lastNear) lastNear = nv.i;
@@ -372,7 +328,6 @@ export function startNetwork() {
       if (!stageShown) {
         stageAt = t; stageShown = true; stageNode = route[legs];
         stageEls[stageNode].textContent = s.label; stageEls[stageNode].classList.add('is-on');
-        setBoard(s.line);
       }
       const p = (dur ? Math.min(1, (t - stageAt) / dur) : 1) * legs;
       ctx.lineWidth = 1.5; ctx.fillStyle = accent;
@@ -406,7 +361,7 @@ export function startNetwork() {
 
   measure();
   // phones: the address bar showing/hiding while scrolling only changes the height, so don't re-lay out for that
-  // so on phones the layout (and the board + headline inside the ring) is only redone when the width really changes
+  // so on phones the layout (and the headline inside the ring) is only redone when the width really changes
   let lastW = innerWidth;
   const relayout = () => { if (narrow.matches && innerWidth === lastW) return; lastW = innerWidth; measure(); };
   on(window, 'resize', relayout);
@@ -420,8 +375,8 @@ export function startNetwork() {
   let raf = requestAnimationFrame(frame);
 
   return () => {
-    stopped = true; cancelAnimationFrame(raf); clearTimeout(fallback); hero?.removeAttribute('data-ready'); clearTimeout(intentTimer); io.disconnect(); ro.disconnect(); cleanups.forEach(off => off());
+    stopped = true; cancelAnimationFrame(raf); clearTimeout(fallback); hero?.removeAttribute('data-ready'); io.disconnect(); ro.disconnect(); cleanups.forEach(off => off());
     // remove what this run added, so a second start (React dev mode, fast refresh) never leaves a doubled network behind
-    els.forEach(el => el.remove()); flapRow.innerHTML = ''; copy.style.marginTop = ''; [...copy.children].forEach(c => (c.style.marginTop = '')); 
+    els.forEach(el => el.remove()); copy.style.marginTop = ''; [...copy.children].forEach(c => (c.style.marginTop = '')); 
   };
 }

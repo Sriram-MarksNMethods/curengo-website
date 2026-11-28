@@ -1,17 +1,15 @@
 "use client";
 
 // Questions accordion: one open at a time, the answer's height animates open.
-import Link from "next/link";
 import { useState, type ReactNode } from "react";
-import { btnLight, sectionTitle } from "../ui";
+import { sectionTitle } from "../ui";
 
+// Pricing FAQs (copy from the client's doc, Nov 2026)
 const QA: { q: string; a: ReactNode }[] = [
-  { q: "Is setup included?", a: <>Yes. We set up your beds, packages and users, and train each team on the screens they use. <span className="ph">[confirm]</span></> },
-  { q: "Can we bring our existing patient records?", a: <>We can import patient lists and active admissions. Paper records can be scanned and attached to the patient file. <span className="ph">[confirm]</span></> },
-  { q: "Do we need to install anything?", a: "No. Curengo runs in the browser on any computer or tablet, so there is nothing to install or maintain on site." },
-  { q: "How long does it take to go live?", a: <span className="ph">[Typical go-live time to confirm with Curengo.]</span> },
-  { q: "Where is our data stored?", a: <span className="ph">[Hosting location and backup policy to confirm with Curengo.]</span> },
-  { q: "Is there a contract?", a: <span className="ph">[Billing term and notice period to confirm.]</span> },
+  { q: "Which plan should I choose?", a: "Your plan depends on your facility type, user count, bed capacity and operational requirements." },
+  { q: "Does CURENGO support both OP and IP management?", a: "Yes. CURENGO offers dedicated outpatient and inpatient management capabilities." },
+  { q: "Can the platform be customised?", a: "Yes. Forms, roles, workflows, service packages and billing processes can be configured based on organisational requirements." },
+  { q: "How can I get a customised quotation?", a: "Contact our team to discuss your requirements and applicable pricing." },
 ];
 
 export default function Faq() {
@@ -20,13 +18,7 @@ export default function Faq() {
     <section id="faq" className="sec-tight bg-sunken">
       <div className="wrap grid grid-cols-[minmax(0,0.8fr)_minmax(0,1.4fr)] items-start gap-[clamp(2rem,5vw,5rem)] max-[860px]:grid-cols-1">
         <div data-reveal className="sticky top-[calc(var(--topbar)+1.5rem)] max-[860px]:static">
-          <h2 className={sectionTitle}>Questions, answered</h2>
-          <p className="mt-4 leading-[1.7] text-muted">Everything centres usually ask before they switch from paper. Can’t find yours?</p>
-          <div className="purple mt-7 rounded-2xl p-6">
-            <b className="mb-1.5 block text-[1.0625rem] text-heading">Talk to our team</b>
-            <p className="mb-5 text-[0.9375rem] text-muted">We’ll answer pricing, setup and ABDM questions on a short call.</p>
-            <Link href="/book-a-demo#contact" className={btnLight}>Contact us</Link>
-          </div>
+          <h2 className={sectionTitle}>Pricing FAQs</h2>
         </div>
         <div className="grid gap-2.5">
           {QA.map(({ q, a }, i) => {

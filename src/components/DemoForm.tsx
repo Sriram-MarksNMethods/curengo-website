@@ -1,11 +1,11 @@
 "use client";
 
+import IntlTelInput from "@intl-tel-input/react";
+import "intl-tel-input/styles";
+import "./phone-input.css";
 import { useRouter } from "next/navigation";
 import { useRef, useState, type FormEvent } from "react";
 import { btnPrimary } from "./ui";
-
-const ROLES = ["Owner or director", "Medical director", "Doctor", "Nursing head", "Physiotherapist", "Administrator", "Other"];
-const CENTRE_TYPES = ["Inpatient rehabilitation", "Transitional / subacute care", "Post-hospitalization care", "OP physiotherapy clinic", "Assisted living", "Home care"];
 
 // Motion: labels light up on focus, a tick draws in once a required field is valid, empty/wrong fields
 // shake on submit. On send the button shrinks into a spinner, turns into a check, then a purple flood
@@ -31,6 +31,10 @@ export default function DemoForm() {
   const router = useRouter();
   const button = useRef<HTMLButtonElement>(null);
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  // phone: flag + dial code picker (intl-tel-input, as on the Southfield landing page); we send the full +country number
+  const [phone, setPhone] = useState("");
+  const [phoneValid, setPhoneValid] = useState(false);
+  const [phoneError, setPhoneError] = useState(false);
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -45,7 +49,16 @@ export default function DemoForm() {
       form.reportValidity();
       return;
     }
-    const data = Object.fromEntries(new FormData(form));
+    if (!phoneValid) {
+      setPhoneError(true);
+      const el = form.querySelector<HTMLElement>("#f-phone");
+      el?.classList.remove("field-shake");
+      void el?.offsetWidth;
+      el?.classList.add("field-shake");
+      el?.focus();
+      return;
+    }
+    const data: Record<string, FormDataEntryValue> = { ...Object.fromEntries(new FormData(form)), phone }; // phone e.g. +919876543210
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const btn = button.current!;
     btn.style.width = `${btn.offsetWidth}px`; // fixed start width so it can shrink into a circle
@@ -83,52 +96,40 @@ export default function DemoForm() {
 
   return (
     <form noValidate onSubmit={onSubmit} className="grid grid-cols-2 gap-5 rounded-2xl border border-line bg-surface p-8 shadow-ui max-[560px]:grid-cols-1 max-[560px]:p-6">
-      <div className={field}>
+      <div className={`${field} col-span-full`}>
         <label className={label} htmlFor="f-name">Full name</label>
         <input className={input} id="f-name" name="name" autoComplete="name" required minLength={2} />
         <Valid />
       </div>
       <div className={field}>
-        <label className={label} htmlFor="f-role">Your role</label>
-        <select className={input} id="f-role" name="role" required defaultValue="">
-          <option value="" disabled>Choose one</option>
-          {ROLES.map((r) => <option key={r}>{r}</option>)}
-        </select>
-        <Valid select />
-      </div>
-      <div className={field}>
-        <label className={label} htmlFor="f-centre">Centre name</label>
-        <input className={input} id="f-centre" name="centre" autoComplete="organization" required minLength={2} />
-        <Valid />
-      </div>
-      <div className={field}>
-        <label className={label} htmlFor="f-type">Type of centre</label>
-        <select className={input} id="f-type" name="type" required defaultValue="">
-          <option value="" disabled>Choose one</option>
-          {CENTRE_TYPES.map((t) => <option key={t}>{t}</option>)}
-        </select>
-        <Valid select />
-      </div>
-      <div className={field}>
-        <label className={label} htmlFor="f-email">Work email</label>
+        <label className={label} htmlFor="f-email">Email</label>
         <input className={input} id="f-email" name="email" type="email" autoComplete="email" required />
         <Valid />
       </div>
-      <div className={field}>
+      <div
+        className={`${field} phone-field`}
+        data-lenis-prevent // let the country list scroll with the mouse wheel (Lenis would take the wheel otherwise)
+      >
         <label className={label} htmlFor="f-phone">Phone</label>
-        <input className={input} id="f-phone" name="phone" type="tel" autoComplete="tel" inputMode="tel" required pattern="[\d+\-\s\(\)]{8,}" />
-        <Valid />
-      </div>
-      <div className={field}>
-        <label className={label} htmlFor="f-beds">Number of beds <small className="font-normal text-faint">(optional)</small></label>
-        <input className={input} id="f-beds" name="beds" type="number" min={0} inputMode="numeric" />
-      </div>
-      <div className={field}>
-        <label className={label} htmlFor="f-city">City</label>
-        <input className={input} id="f-city" name="city" autoComplete="address-level2" />
+        <IntlTelInput
+          initialCountry="in"
+          countryOrder={["in", "ae", "us", "gb", "sg", "au", "ca", "sa", "qa"]}
+          separateDialCode
+          countrySearch
+          showFlags
+          placeholderNumberPolicy="OFF"
+          loadUtils={() => import("intl-tel-input/utils")}
+          onChangeNumber={setPhone}
+          onChangeValidity={(valid) => {
+            setPhoneValid(valid);
+            setPhoneError(false);
+          }}
+          inputProps={{ id: "f-phone", name: "phone", required: true, autoComplete: "tel-national", className: input, "aria-invalid": phoneError || undefined }}
+        />
+        {phoneError && <p className="text-[0.8125rem] font-medium text-[#c0392b]">Please enter a valid phone number.</p>}
       </div>
       <div className={`${field} col-span-full`}>
-        <label className={label} htmlFor="f-msg">What would you like to see? <small className="font-normal text-faint">(optional)</small></label>
+        <label className={label} htmlFor="f-msg">Message <small className="font-normal text-faint">(optional)</small></label>
         <textarea className={`${input} min-h-28 resize-y`} id="f-msg" name="message" />
       </div>
       {/* honeypot for spam bots: hidden from people and screen readers */}
@@ -141,7 +142,7 @@ export default function DemoForm() {
           We’ll only use these details to arrange your demo. <span className="ph">[privacy note to confirm]</span>
         </p>
         <button ref={button} type="submit" disabled={state === "sending" || state === "sent"} data-state={state === "sending" || state === "sent" ? state : undefined} className={`${btnPrimary} submit-morph`}>
-          <span className="submit-morph__label">Request a demo</span>
+          <span className="submit-morph__label">Submit</span>
           <span className="submit-morph__spin" aria-hidden="true" />
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="submit-morph__check">
             <path d="M5 12l5 5 9-10" pathLength="1" />

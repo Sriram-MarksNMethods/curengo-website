@@ -3,7 +3,7 @@ import ThankYou from "@/components/ThankYou";
 
 export const metadata: Metadata = {
   title: "Thank you",
-  description: "Your demo request has reached the Curengo team.",
+  description: "Your request has reached the Curengo team. Our team will call you back shortly.",
   robots: { index: false, follow: false },
 };
 

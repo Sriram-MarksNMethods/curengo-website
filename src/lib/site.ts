@@ -13,6 +13,12 @@ export const BRAND = { purple: "#6658a4", purpleLight: "#6a69af", teal: "#01bdd5
 // (curengo-website.vercel.app) stays out of Google. Also listed in README.md under "Before launch".
 export const SEARCH_VISIBLE = false;
 
+// Curengo's social profiles (from Curengo, 28 Nov 2026). No YouTube channel was given.
+export const SOCIAL = { linkedin: "https://www.linkedin.com/company/curengo-ai/", instagram: "https://www.instagram.com/curengo.in" };
+
+// Office address (from Curengo, 28 Nov 2026), exactly as given
+export const ADDRESS = "PACCS Corporate Office, Plot No. 40, Jayabheri Pine Valley, Behind Care Hospital, Gachibowli, Hyderabad.";
+
 const SHARE_ALT = "Curengo: Digitizing the Continuum of Care. Rehabilitation Management Information System.";
 
 /**
@@ -48,7 +54,13 @@ export const organizationLd = {
   url: SITE_URL,
   logo: `${SITE_URL}/brand/curengo-logo.png`,
   description: "Curengo builds software for rehabilitation centres: one patient record for the whole care team.",
-  // TODO: add "sameAs": [LinkedIn, Instagram, YouTube URLs] and "address" once Curengo sends them
+  sameAs: [SOCIAL.linkedin, SOCIAL.instagram],
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "PACCS Corporate Office, Plot No. 40, Jayabheri Pine Valley, Behind Care Hospital, Gachibowli",
+    addressLocality: "Hyderabad",
+    addressCountry: "IN",
+  },
 };
 
 export const websiteLd = {

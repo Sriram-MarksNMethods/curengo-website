@@ -1,8 +1,5 @@
-// What the home hero network shows: the roles, their icons, the board lines and the story each goal card plays.
+// What the home hero network shows: the roles, their icons and the story each goal card plays.
 // Edit the text here; the animation itself is in network.js.
-
-// The split-flap board's resting text
-export const HOME = 'Curengo RMIS';
 
 // Role icons: Healthicons (MIT, github.com/resolvetosavelives/healthicons), outline style, inlined
 export const ICONS = {
@@ -25,28 +22,18 @@ export const ROLES = [
   {id:'curengo', label:'Curengo',        icon:null,              at:-157.5},
   {id:'doctor',  label:'Doctor',         icon:'doctor',   at:157.5}
 ];
-export const LINES = {
-  patient:'Recovery tracked end to end',
-  partner:['Follow every referral','Progress reports on your phone'],
-  physio:'Progress you can measure',
-  pharmacy:'Orders straight to dispensing',
-  diet:'Calorie and protein plans',
-  nurse:'Task lists for every shift',
-  curengo:HOME,
-  doctor:'Voice orders, drafted summaries'
-};
 export const INTENTS = {
   RMIS:{gateway:'RMIS', hub:'curengo', primary:['doctor','nurse','physio','diet','curengo'], context:['pharmacy','patient'], stages:[
-    {label:'Assess',    line:'Baseline on standard scales', route:['doctor','curengo','physio']},
-    {label:'Plan',      line:'One care plan for the team',  route:['physio','curengo','nurse']},
-    {label:'Nourish',   line:'Diet plan with protein goals',route:['diet','curengo','nurse']},
-    {label:'Discharge', line:'Summary drafted for review',  route:['nurse','curengo','doctor']}]},
+    {label:'Assess',    route:['doctor','curengo','physio']},
+    {label:'Plan',      route:['physio','curengo','nurse']},
+    {label:'Nourish',   route:['diet','curengo','nurse']},
+    {label:'Discharge', route:['nurse','curengo','doctor']}]},
   PARTNER:{gateway:'Partner app', hub:'curengo', primary:['partner','curengo','doctor','patient'], context:['physio'], stages:[
-    {label:'Refer',  line:'Patient referred to rehab',   route:['partner','curengo','doctor']},
-    {label:'Follow', line:'Progress visible every week', route:['patient','curengo','partner']},
-    {label:'Return', line:'Discharge summary sent back', route:['doctor','curengo','partner']}]},
+    {label:'Refer',  route:['partner','curengo','doctor']},
+    {label:'Follow', route:['patient','curengo','partner']},
+    {label:'Return', route:['doctor','curengo','partner']}]},
   PATIENT:{gateway:'Patient app', hub:'curengo', primary:['patient','curengo','physio','diet'], context:['doctor'], stages:[
-    {label:'Exercise', line:'Home exercise plan in the app', route:['physio','curengo','patient']},
-    {label:'Eat well', line:'Meal plan with daily targets',  route:['diet','curengo','patient']},
-    {label:'Report',   line:'Progress shared with the team', route:['patient','curengo','physio']}]}
+    {label:'Exercise', route:['physio','curengo','patient']},
+    {label:'Eat well', route:['diet','curengo','patient']},
+    {label:'Report',   route:['patient','curengo','physio']}]}
 };

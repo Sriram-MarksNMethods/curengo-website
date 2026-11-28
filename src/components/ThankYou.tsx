@@ -1,18 +1,12 @@
 "use client";
 
-// Thank-you page after "Book a demo". The form's purple flood is still covering the screen when this
+// Thank-you page after the contact form (also used for pricing requests). The form's purple flood is still covering the screen when this
 // page opens: fade it away, then the ring and check draw in and the next steps rise one by one.
 // The first name comes from sessionStorage (set by DemoForm), never from the URL.
 import Link from "next/link";
 import { useEffect, useSyncExternalStore } from "react";
-import { Tick } from "./icons";
 import { btnLight, btnOutlineLight } from "./ui";
 
-const NEXT = [
-  <>We call you within <span className="ph">[one working day]</span> to pick a time</>,
-  <>A walkthrough using your centre’s workflow</>,
-  <>Pricing for your number of beds</>,
-];
 
 const readName = () => {
   try {
@@ -52,21 +46,12 @@ export default function ThankYou() {
           {name ? `Thank you, ${name}.` : "Thank you."}
         </h1>
         <p className="ty-in mt-5 max-w-xl text-lg leading-[1.7] text-white/90 [animation-delay:1.35s]">
-          We’ll call you within <span className="ph">[one working day]</span> to set up your demo.
+          Thank you for showing your interest. Our team will call you back shortly.
         </p>
-
-        <div className="ty-in mt-10 w-full max-w-md rounded-2xl border border-line bg-surface p-7 text-left [animation-delay:1.5s]">
-          <h2 className="mb-4 text-lg font-semibold text-heading">What happens next</h2>
-          <ul className="grid gap-2.5">
-            {NEXT.map((item, i) => (
-              <Tick key={i} className="ty-in" style={{ animationDelay: `${1.65 + i * 0.12}s` }}>{item}</Tick>
-            ))}
-          </ul>
-        </div>
 
         <div className="ty-in mt-9 flex flex-wrap justify-center gap-3 [animation-delay:2.05s]">
           <Link href="/" className={btnLight}>Go to the home page</Link>
-          <Link href="/platform" className={btnOutlineLight}>Explore the Platform</Link>
+          <Link href="/#platform" className={btnOutlineLight}>Explore the Platform</Link>
         </div>
       </div>
     </section>

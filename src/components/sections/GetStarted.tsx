@@ -1,29 +1,30 @@
 import Link from "next/link";
-import SectionHead from "../SectionHead";
-import { btnLight, btnOutlineLight } from "../ui";
+import { btnLight } from "../ui";
+import { ADDRESS } from "@/lib/site";
 
-/** Closing call to action, at the bottom of every page */
+/** Closing call to action: the last section before the footer on every page except Contact (copy from the client's doc, Nov 2026) */
 export default function GetStarted() {
   return (
     <section id="get-started" className="purple sec-tight">
-      <div className="wrap">
-        <SectionHead title="Get started with Curengo" />
-        <div className="grid grid-cols-2 gap-6 max-[760px]:grid-cols-1">
-          <div data-reveal className="flex flex-col items-start gap-4 rounded-2xl border border-white/30 bg-white/10 p-8">
-            <h3 className="text-[1.375rem] font-semibold text-heading">Book a demo</h3>
-            <p className="leading-[1.65] text-muted">
-              See Curengo with your own workflow. A <span className="ph">[30-minute]</span> walkthrough with our team.
-            </p>
-            <Link href="/book-a-demo" className={`${btnLight} mt-auto`}>Book a Demo</Link>
-          </div>
-          <div data-reveal className="flex flex-col items-start gap-4 rounded-2xl border border-line bg-surface p-8">
-            <h3 className="text-[1.375rem] font-semibold text-heading">Talk to our team</h3>
-            <p className="leading-[1.65] text-muted">
-              Questions about pricing, setup or ABDM? Call <span className="ph">[phone]</span> or write to <span className="ph">[email]</span>.
-            </p>
-            <Link href="/book-a-demo#contact" className={`${btnOutlineLight} mt-auto`}>Talk to Our Team</Link>
-          </div>
+      <div className="wrap grid grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] items-center gap-[clamp(2rem,5vw,6rem)] max-[860px]:grid-cols-1">
+        <div data-reveal>
+          <h2 className="m-0 text-[clamp(1.875rem,1.1rem+2.2vw,3.25rem)] leading-[1.15] font-medium tracking-[-0.02em] text-balance text-heading">
+            Ready to Make Your <br className="max-[620px]:hidden" />
+            Care Operations More Connected?
+          </h2>
+          <p className="mt-4 max-w-2xl text-[1.0625rem] leading-[1.7] text-muted">
+            Discover how CURENGO can simplify your workflows, connect your teams and support better-managed recovery journeys.
+          </p>
+          <Link href="/book-a-demo" className={`${btnLight} mt-8`}>Book a Demo</Link>
         </div>
+        {/* TODO: real contact details from Curengo */}
+        <address data-reveal className="rounded-2xl border border-white/30 bg-white/10 p-8 leading-[1.9] not-italic">
+          <span className="ph">[Phone]</span>
+          <br />
+          <span className="ph">[Email]</span>
+          <br />
+          {ADDRESS}
+        </address>
       </div>
     </section>
   );

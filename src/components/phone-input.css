@@ -1,0 +1,40 @@
+/* Phone field (intl-tel-input) in the contact form, DemoForm.tsx. Plain CSS because the library's class names
+   (iti__…) can't be written as Tailwind classes. Same look as the Southfield landing page:
+   the country button reads flag → dial code → chevron. */
+.phone-field .iti {
+  display: block;
+  width: 100%;
+  --iti-border-color: var(--line);
+  --iti-hover-color: var(--hover);
+}
+.phone-field .iti__dropdown-content {
+  background: var(--page);
+  color: var(--body);
+}
+.phone-field .iti__search-input {
+  background: transparent;
+  color: var(--body);
+}
+.phone-field .iti__selected-country:hover,
+.phone-field .iti__selected-country:focus {
+  background: transparent;
+}
+.phone-field .iti__selected-country {
+  display: flex;
+  align-items: center;
+  padding-left: var(--iti-spacer-horizontal);
+}
+.phone-field .iti__selected-country-primary {
+  display: contents;
+}
+.phone-field .iti__selected-dial-code {
+  order: 2;
+  margin-left: 8px;
+  color: var(--heading);
+  font-weight: 600;
+}
+.phone-field .iti__arrow {
+  order: 3;
+  margin-left: 10px;
+  margin-right: 4px;
+}

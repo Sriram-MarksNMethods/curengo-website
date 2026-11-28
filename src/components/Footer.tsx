@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { SOCIAL, ADDRESS } from "@/lib/site";
 
 const linkClass = "text-muted no-underline hover:text-accent";
 
@@ -18,9 +19,9 @@ export default function Footer() {
           <div>
             <h2 className="mb-3.5 text-sm font-semibold text-heading">Product</h2>
             <ul className="grid gap-2">
-              <li><Link className={linkClass} href="/platform">Platform</Link></li>
-              <li><Link className={linkClass} href="/solutions">Solutions</Link></li>
-              <li><Link className={linkClass} href="/abdm">ABDM &amp; integrations</Link></li>
+              <li><Link className={linkClass} href="/#solutions">Solutions</Link></li>
+              <li><Link className={linkClass} href="/#platform">Platform &amp; modules</Link></li>
+              <li><Link className={linkClass} href="/#abdm">ABDM integration</Link></li>
               <li><Link className={linkClass} href="/pricing">Pricing</Link></li>
             </ul>
           </div>
@@ -34,17 +35,15 @@ export default function Footer() {
           <div>
             <h2 className="mb-3.5 text-sm font-semibold text-heading">Office</h2>
             <address className="not-italic leading-relaxed">
-              <span className="ph">[Office address]</span>
+              {ADDRESS}
               <br />
               <span className="ph">[Phone]</span>
               <br />
               <span className="ph">[Email]</span>
             </address>
-            {/* TODO: real social profile URLs from Curengo */}
             <ul className="mt-4 grid gap-2">
-              <li><a className={linkClass} href="#">LinkedIn</a></li>
-              <li><a className={linkClass} href="#">Instagram</a></li>
-              <li><a className={linkClass} href="#">YouTube</a></li>
+              <li><a className={linkClass} href={SOCIAL.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+              <li><a className={linkClass} href={SOCIAL.instagram} target="_blank" rel="noopener noreferrer">Instagram</a></li>
             </ul>
           </div>
         </div>

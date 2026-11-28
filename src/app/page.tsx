@@ -1,27 +1,27 @@
 import JsonLd from "@/components/JsonLd";
+import Abdm from "@/components/sections/Abdm";
 import AiFeatures from "@/components/sections/AiFeatures";
-import Clients from "@/components/sections/Clients";
-import Explore from "@/components/sections/Explore";
+import Apps from "@/components/sections/Apps";
 import GetStarted from "@/components/sections/GetStarted";
 import Hero from "@/components/sections/Hero";
-import Journey from "@/components/sections/Journey";
-import Problem from "@/components/sections/Problem";
-import Testimonials from "@/components/sections/Testimonials";
-import Values from "@/components/sections/Values";
+import Integrations from "@/components/sections/Integrations";
+import PlatformModules from "@/components/sections/PlatformModules";
+import Solutions from "@/components/sections/Solutions";
 import { softwareLd } from "@/lib/site";
 
+// Panels in the order of the client's copy doc (Nov 2026), plus the ABDM section that replaced the /abdm page
 export default function HomePage() {
   return (
     <>
       <JsonLd data={softwareLd} />
       <Hero />
-      <Problem />
-      <Values />
-      <Journey />
+      <Solutions />
+      <PlatformModules />
       <AiFeatures />
-      <Explore />
-      <Clients />
-      <Testimonials />
+      <Apps />
+      <Integrations />
+      <Abdm />
+      {/* Testimonials hidden until Curengo sends real quotes: add back `<Testimonials />` (components/sections/Testimonials.tsx) */}
       <GetStarted />
     </>
   );

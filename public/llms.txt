@@ -6,13 +6,10 @@ Curengo is built for subacute and transitional care centres, post-hospitalizatio
 
 ## Pages
 
-- [Home](https://curengo.ai/): overview, the patient journey and the AI features
-- [Platform](https://curengo.ai/platform): Rehab EMR, clinical workflow, operations, revenue, connected care, automation and analytics; a screen for every role; assessment scales; security
-- [Solutions](https://curengo.ai/solutions): inpatient rehabilitation and post-hospitalization care
-- [ABDM & integrations](https://curengo.ai/abdm): how ABHA record sharing will work and the status of each integration
-- [Pricing](https://curengo.ai/pricing): Clinic, Centre and Group plans, monthly or annual
-- [About](https://curengo.ai/about): what is live today and what is being built next
-- [Book a demo](https://curengo.ai/book-a-demo): request a walkthrough
+- [Home](https://curengo.ai/): the care settings Curengo serves, the platform modules, AI and automation, the patient and partner apps, integration and customisation, and ABDM
+- [About](https://curengo.ai/about): who we are, our mission and vision, and why Curengo
+- [Pricing](https://curengo.ai/pricing): OP and IP management plans
+- [Contact](https://curengo.ai/book-a-demo): contact form
 
 ## Key features
 

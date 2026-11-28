@@ -484,7 +484,7 @@ html.lenis body {
 
 /* ---------------------------------------------------------------------------
    Home hero: the care network (a port of the docs.abdm.gov.in hero).
-   Its nodes and split-flap board are built by src/components/hero/network.js,
+   Its nodes are built by src/components/hero/network.js,
    so they are styled here rather than with classes in JSX.
    --------------------------------------------------------------------------- */
 .web {
@@ -519,7 +519,7 @@ html.lenis body {
   flex-direction: column;
   align-items: center;
   gap: 0.375rem;
-  transform: translate(-50%, -18px);
+  transform: translate(-50%, -30px);
   color: var(--accent);
   opacity: calc(0.92 + var(--lit) * 0.08);
   text-decoration: none;
@@ -533,7 +533,7 @@ html.lenis body {
   width: 8.5rem;
   height: 8.5rem;
   left: 50%;
-  top: 18px;
+  top: 30px;
   transform: translate(-50%, -50%);
   border-radius: 999px;
   opacity: var(--lit);
@@ -545,15 +545,15 @@ html.lenis body {
   filter: drop-shadow(0 0 6px rgba(var(--glow), 0.35));
 }
 .node svg {
-  width: 2.25rem;
-  height: 2.25rem;
+  width: 3.75rem;
+  height: 3.75rem;
   flex: none;
 }
 .node .hubmark {
   display: block;
-  width: 1.875rem;
-  height: 1.875rem;
-  margin: 0.1875rem;
+  width: 3.125rem;
+  height: 3.125rem;
+  margin: 0.3125rem;
   flex: none;
   background-color: currentColor;
   -webkit-mask: url("/brand/curengo-mark.png") center / contain no-repeat;
@@ -634,73 +634,22 @@ html.lenis body {
 .web[data-intent] .node[data-role="background"] {
   opacity: 0.4;
 }
-.flap {
-  --flap-turn: 0.42s;
-}
-.flap__cell {
-  position: relative;
-  display: inline-block;
-  width: 0.78em;
-  height: 1.55em;
-  overflow: hidden;
-  border-radius: 2px;
-  background: var(--fill);
-  perspective: 90px;
-  font-size: 0.875rem;
-  font-weight: 600;
-  line-height: 1;
-  color: var(--accent);
-}
-.flap__cell::after {
-  content: "";
-  position: absolute;
-  z-index: 3;
-  left: 0;
-  right: 0;
-  top: 50%;
-  height: 1px;
-  background: var(--page);
-  opacity: 0.8;
-}
-.flap__face {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  backface-visibility: hidden;
-  transform-origin: 50%;
-}
-.flap__face--out {
-  z-index: 2;
-  animation: flap-fall var(--flap-turn) cubic-bezier(0.45, 0, 0.7, 0.4) both;
-}
-.flap__face--in {
-  z-index: 1;
-  animation: flap-rise var(--flap-turn) cubic-bezier(0.3, 0.6, 0.55, 1) both;
-}
-@keyframes flap-fall {
-  0% {
-    transform: rotateX(0);
+/* short desktop screens (e.g. laptops at 125% zoom): smaller icons so the network fits the one-screen hero */
+@media (min-width: 901px) and (max-height: 820px) {
+  .node {
+    transform: translate(-50%, -22px);
   }
-  50%,
-  to {
-    transform: rotateX(-90deg);
+  .node svg {
+    width: 2.75rem;
+    height: 2.75rem;
   }
-}
-@keyframes flap-rise {
-  0%,
-  50% {
-    transform: rotateX(90deg);
+  .node .hubmark {
+    width: 2.25rem;
+    height: 2.25rem;
+    margin: 0.25rem;
   }
-  to {
-    transform: rotateX(0);
-  }
-}
-@media (max-width: 900px) and (min-width: 769px) {
-  .flap__cell {
-    width: 0.82em;
-    font-size: 0.75rem;
+  .node::before {
+    top: 22px;
   }
 }
 /* narrow screens: the network sits on its own stage above the headline (see network.js) */
@@ -711,14 +660,21 @@ html.lenis body {
   }
   .node {
     opacity: calc(0.95 + var(--lit) * 0.05);
+    transform: translate(-50%, -21px);
   }
   .node svg {
-    width: 1.875rem;
-    height: 1.875rem;
+    width: 2.625rem;
+    height: 2.625rem;
+  }
+  .node .hubmark {
+    width: 2.25rem;
+    height: 2.25rem;
+    margin: 0.1875rem;
   }
   .node::before {
     width: 4.25rem;
     height: 4.25rem;
+    top: 21px;
   }
   .node__label {
     font-size: 0.625rem;
@@ -1313,28 +1269,6 @@ html.lenis body {
 }
 
 /* ---------------------------------------------------------------------------
-   Phone hero (see network.js): the ring fills the first screen; board + headline + description in its middle.
-   network.js fades the lines behind that text block (inline mask). Flap board shows on phones too.
-   --------------------------------------------------------------------------- */
-@media (max-width: 900px) {
-  .flap__cell {
-    width: 0.78em;
-    font-size: 0.6875rem;
-  }
-}
-/* smaller phones: a smaller board (the headline and description shrink too, Hero.tsx) */
-@media (max-width: 400px) {
-  .flap__cell {
-    font-size: 0.625rem;
-  }
-}
-@media (max-width: 360px) {
-  .flap__cell {
-    font-size: 0.5625rem;
-  }
-}
-
-/* ---------------------------------------------------------------------------
    Buttons on phones and tablets (everything that is not desktop + mouse): no hover to show the
    fill animation, so buttons wear the desktop hover colours (filled pill) all the time, and every
    press is felt: the button sinks, a ripple spreads from the finger, and Android phones give a
@@ -1406,4 +1340,11 @@ html.lenis body {
     transform: scale(1);
     opacity: 0;
   }
+}
+
+/* Hero goal cards (HeroGoals.tsx) */
+.hubmark-sm {
+  background-color: currentColor;
+  -webkit-mask: url("/brand/curengo-mark.png") center / contain no-repeat;
+  mask: url("/brand/curengo-mark.png") center / contain no-repeat;
 }

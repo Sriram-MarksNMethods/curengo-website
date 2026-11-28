@@ -2,12 +2,9 @@ import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site";
 
 // The date the content last changed meaningfully; bump it when pages are updated.
-const UPDATED = new Date("2026-10-29");
+const UPDATED = new Date("2026-11-28");
 const PAGES: [string, number][] = [
   ["", 1],
-  ["/platform", 0.9],
-  ["/solutions", 0.9],
-  ["/abdm", 0.8],
   ["/pricing", 0.8],
   ["/about", 0.7],
   ["/book-a-demo", 0.9],

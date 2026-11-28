@@ -22,7 +22,10 @@ export default function Testimonials() {
   return (
     <section id="stories" className="sec border-t border-line">
       <div className="wrap">
-        <SectionHead title="What centres say" lede={<span className="ph">[Approved quotes from clients. Two or three is enough.]</span>} />
+        <SectionHead
+          title="What Healthcare Providers Say" // the client doc repeats Panel 6's heading here; replaced at the user's request (Nov 2026)
+          lede="Discover how healthcare providers experience a more connected approach to clinical documentation, care coordination and operational management."
+        />
         <div className="grid grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] gap-6 max-[860px]:grid-cols-1">
           <Quote main text="[A short quote from a centre owner or medical director about what changed after moving to Curengo.]" />
           <div className="grid gap-6">
