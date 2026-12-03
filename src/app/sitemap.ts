@@ -8,6 +8,7 @@ const PAGES: [string, number][] = [
   ["/pricing", 0.8],
   ["/about", 0.7],
   ["/book-a-demo", 0.9],
+  ["/terms-of-use", 0.3],
   ["/privacy-policy", 0.3],
 ];
 

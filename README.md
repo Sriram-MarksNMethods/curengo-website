@@ -18,7 +18,7 @@ Without it, the form works in development (leads are only logged) but answers "n
 
 | Path | What |
 |---|---|
-| `src/app/*/page.tsx` | One file per page: `/`, `/platform`, `/solutions`, `/abdm`, `/pricing`, `/about`, `/book-a-demo`, `/privacy-policy` (Terms and Conditions page removed 3 Dec 2026: not needed) |
+| `src/app/*/page.tsx` | One file per page: `/`, `/platform`, `/solutions`, `/abdm`, `/pricing`, `/about`, `/book-a-demo`, `/privacy-policy`, `/terms-of-use` (text in `src/content/terms-of-use.ts`, word for word from Curengo's document) |
 | `src/app/layout.tsx` | Header, footer, font (Figtree), theme script, smooth scroll |
 | `src/app/globals.css` | Colour tokens (light, dark, and the `navy` section style) and the few effects Tailwind can't express |
 | `src/app/api/demo/route.ts` | Receives the demo form, validates it and forwards it to `LEAD_WEBHOOK_URL` |

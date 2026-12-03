@@ -1,5 +1,5 @@
 import JsonLd from "@/components/JsonLd";
-import { ADDRESS, EMAIL, PHONE, breadcrumbLd, pageMeta } from "@/lib/site";
+import { REGISTERED_OFFICE, EMAIL, PHONE, breadcrumbLd, pageMeta } from "@/lib/site";
 import type { Metadata } from "next";
 import Link from "next/link";
 import LegalPage, { type LegalSection } from "@/components/LegalPage";
@@ -18,7 +18,7 @@ const SECTIONS: LegalSection[] = [
     title: "Who we are",
     body: (
       <p>
-        This policy explains how PACCS Healthcare Pvt. Ltd. (“Curengo”, “we”, “us”) handles your personal data when you visit this website or contact us through it. Our office is at {ADDRESS}
+        This policy explains how PACCS Healthcare Pvt. Ltd. (“Curengo”, “we”, “us”) handles your personal data when you visit this website or contact us through it. Our registered office is at {REGISTERED_OFFICE}.
       </p>
     ),
   },
@@ -144,7 +144,7 @@ const SECTIONS: LegalSection[] = [
           <br />
           PACCS Healthcare Pvt. Ltd.
           <br />
-          {ADDRESS}
+          {REGISTERED_OFFICE}
           <br />
           Email: {mail}
           <br />

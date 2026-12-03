@@ -65,6 +65,7 @@ export default function Footer() {
           <span>© 2026 Curengo</span>
           <nav aria-label="Legal" className="flex gap-5">
             <Link className="text-faint no-underline hover:text-accent" href="/privacy-policy">Privacy Policy</Link>
+            <Link className="text-faint no-underline hover:text-accent" href="/terms-of-use">Terms of Use</Link>
           </nav>
         </div>
       </div>
