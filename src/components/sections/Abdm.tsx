@@ -1,7 +1,7 @@
 import SectionHead from "../SectionHead";
 import AbhaScreen from "../screens/AbhaScreen";
 
-// Home: ABDM in one section (it had its own page before Nov 2026). Copy is what the old /abdm page said.
+// Home: ABDM in one section (it had its own page before Nov 2026). Curengo is ABDM compliant (3 Dec 2026): never say "in progress".
 const HOW = [
   ["The patient shares their ABHA", "At admission, the front desk links the patient’s ABHA to their Curengo record."],
   ["Records arrive with consent", "With the patient’s consent, hospital records reach the care team before the first round."],
@@ -16,13 +16,13 @@ export default function Abdm() {
           <div>
             <SectionHead
               title="ABDM integration"
-              lede="Curengo is being connected to the Ayushman Bharat Digital Mission, so patients can share their records with your centre using their ABHA."
+              lede="Curengo is compliant with the Ayushman Bharat Digital Mission (ABDM), so patients can share their records with your centre using their ABHA."
             />
             <p data-reveal className="leading-[1.7] text-muted">
               With an ABHA (Ayushman Bharat Health Account), patients control their own health records and choose who sees them. For a rehab centre, that means hospital records that arrive with the patient, and a discharge summary they can take to their next doctor.
             </p>
-            <p data-reveal className="mt-6 rounded-xl border border-accent-line bg-accent-wash px-[1.125rem] py-4 text-[0.9375rem] leading-[1.55]">
-              Curengo’s ABDM integration is in progress.
+            <p data-reveal className="mt-6 w-fit rounded-xl border border-accent-line bg-accent-wash px-6 py-4 text-[clamp(1.125rem,1rem+0.5vw,1.375rem)] leading-[1.4] font-semibold text-heading">
+              Curengo is ABDM compliant.
             </p>
           </div>
           <AbhaScreen />

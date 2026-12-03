@@ -18,7 +18,7 @@ Without it, the form works in development (leads are only logged) but answers "n
 
 | Path | What |
 |---|---|
-| `src/app/*/page.tsx` | One file per page: `/`, `/platform`, `/solutions`, `/abdm`, `/pricing`, `/about`, `/book-a-demo`, `/privacy-policy`, `/terms-and-conditions` |
+| `src/app/*/page.tsx` | One file per page: `/`, `/platform`, `/solutions`, `/abdm`, `/pricing`, `/about`, `/book-a-demo`, `/privacy-policy` (Terms and Conditions page removed 3 Dec 2026: not needed) |
 | `src/app/layout.tsx` | Header, footer, font (Figtree), theme script, smooth scroll |
 | `src/app/globals.css` | Colour tokens (light, dark, and the `navy` section style) and the few effects Tailwind can't express |
 | `src/app/api/demo/route.ts` | Receives the demo form, validates it and forwards it to `LEAD_WEBHOOK_URL` |
@@ -64,7 +64,7 @@ Anything in `[brackets]` (and `TODO:` comments) is waiting on Curengo:
 - Real product screenshots / recordings (the screens on the site are illustrations with sample data)
 - Prices, plan names and limits; FAQ answers marked [confirm]
 - Office address, phone, email, social links, app store links
-- ABDM wording, integration statuses and security claims (only "ABDM: in progress" is confirmed)
+- Integration statuses and security claims (ABDM: Curengo is ABDM compliant, confirmed 3 Dec 2026)
 - Privacy Policy and Terms are **drafts** and must be reviewed by Curengo's legal advisor
 
 ## Browser support

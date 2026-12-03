@@ -1,5 +1,7 @@
 "use client";
 
+import { PHONE } from "@/lib/site";
+import Link from "next/link";
 import IntlTelInput from "@intl-tel-input/react";
 import "intl-tel-input/styles";
 import "./phone-input.css";
@@ -139,7 +141,7 @@ export default function DemoForm() {
       </div>
       <div className="col-span-full flex flex-wrap items-center justify-between gap-4">
         <p className="max-w-sm text-[0.8125rem] leading-normal text-faint">
-          We’ll only use these details to arrange your demo. <span className="ph">[privacy note to confirm]</span>
+          We’ll only use these details to arrange your demo. See our <Link href="/privacy-policy" className="underline underline-offset-2 hover:text-accent">Privacy Policy</Link>.
         </p>
         <button ref={button} type="submit" disabled={state === "sending" || state === "sent"} data-state={state === "sending" || state === "sent" ? state : undefined} className={`${btnPrimary} submit-morph`}>
           <span className="submit-morph__label">Submit</span>
@@ -152,7 +154,7 @@ export default function DemoForm() {
       </div>
       {state === "error" && (
         <p role="alert" className="col-span-full rounded-lg border border-[color-mix(in_srgb,var(--warn)_35%,transparent)] bg-[color-mix(in_srgb,var(--warn)_8%,transparent)] px-4 py-3 text-[0.9375rem] text-body">
-          Sorry, your request didn’t go through. Please try again, or call us on <span className="ph">[phone]</span>.
+          Sorry, your request didn’t go through. Please try again, or call us on <a className="underline" href={PHONE.href}>{PHONE.display}</a>.
         </p>
       )}
     </form>

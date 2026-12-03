@@ -19,6 +19,10 @@ export const SOCIAL = { linkedin: "https://www.linkedin.com/company/curengo-ai/"
 // Office address (from Curengo, 28 Nov 2026), exactly as given
 export const ADDRESS = "PACCS Corporate Office, Plot No. 40, Jayabheri Pine Valley, Behind Care Hospital, Gachibowli, Hyderabad.";
 
+// Phone + email (from Curengo, 3 Dec 2026)
+export const PHONE = { display: "+91 92475 86667", href: "tel:+919247586667" };
+export const EMAIL = "info@curengo.ai";
+
 const SHARE_ALT = "Curengo: Digitizing the Continuum of Care. Rehabilitation Management Information System.";
 
 /**

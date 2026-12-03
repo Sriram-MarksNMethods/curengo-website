@@ -2,7 +2,7 @@
 
 > Curengo is a Rehabilitation Management Information System (RMIS): software that digitizes inpatient rehabilitation and post-hospitalization care, with one patient record for the whole care team from admission to follow-up. Tagline: "Digitizing the Continuum of Care."
 
-Curengo is built for subacute and transitional care centres, post-hospitalization care, and (as supporting use cases) outpatient physiotherapy clinics, assisted living and home care. It is a web app that runs in the browser; patient and partner-doctor mobile apps are in development. Integration with India's Ayushman Bharat Digital Mission (ABDM / ABHA) is in progress, not yet complete.
+Curengo is built for subacute and transitional care centres, post-hospitalization care, and (as supporting use cases) outpatient physiotherapy clinics, assisted living and home care. It is a web app that runs in the browser; patient and partner-doctor mobile apps are in development. Curengo is compliant with India's Ayushman Bharat Digital Mission (ABDM / ABHA).
 
 ## Pages
 

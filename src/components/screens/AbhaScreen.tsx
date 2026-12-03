@@ -1,6 +1,6 @@
 import ScreenWindow, { Chip, PatientLine } from "./ScreenWindow";
 
-// ABDM is not live yet: this shows the planned flow and says so in the caption.
+// The ABHA consent flow, drawn as an illustrative screen (sample patient).
 export default function AbhaScreen() {
   const steps = [
     ["done", "Consent requested at the front desk"],
@@ -9,7 +9,7 @@ export default function AbhaScreen() {
     ["todo", "Care team reads them before the first round"],
   ] as const;
   return (
-    <ScreenWindow title="Curengo · ABHA records" label="Illustrative screen: an ABHA consent request (planned flow)" active={1} caption="Planned flow · illustrative, not live yet">
+    <ScreenWindow title="Curengo · ABHA records" label="Illustrative screen: an ABHA consent request" active={1} caption="ABHA consent flow · illustrative screen">
       <PatientLine initials="RS" name="Ravi Shankar" detail="ABHA linked · 91-xxxx-xxxx-4821" chip={<Chip tone="accent">Admission</Chip>} />
       <div className="mt-4 grid gap-3">
         <div className="rounded-[0.625rem] border border-line bg-page px-4 py-3.5">

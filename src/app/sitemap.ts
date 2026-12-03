@@ -9,7 +9,6 @@ const PAGES: [string, number][] = [
   ["/about", 0.7],
   ["/book-a-demo", 0.9],
   ["/privacy-policy", 0.3],
-  ["/terms-and-conditions", 0.3],
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

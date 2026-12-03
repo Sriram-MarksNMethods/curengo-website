@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { btnLight } from "../ui";
-import { ADDRESS } from "@/lib/site";
+import { ADDRESS, PHONE, EMAIL } from "@/lib/site";
 
 /** Closing call to action: the last section before the footer on every page except Contact (copy from the client's doc, Nov 2026) */
 export default function GetStarted() {
@@ -17,11 +17,10 @@ export default function GetStarted() {
           </p>
           <Link href="/book-a-demo" className={`${btnLight} mt-8`}>Book a Demo</Link>
         </div>
-        {/* TODO: real contact details from Curengo */}
         <address data-reveal className="rounded-2xl border border-white/30 bg-white/10 p-8 leading-[1.9] not-italic">
-          <span className="ph">[Phone]</span>
+          <a className="text-inherit no-underline hover:underline" href={PHONE.href}>{PHONE.display}</a>
           <br />
-          <span className="ph">[Email]</span>
+          <a className="text-inherit no-underline hover:underline" href={`mailto:${EMAIL}`}>{EMAIL}</a>
           <br />
           {ADDRESS}
         </address>

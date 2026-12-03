@@ -1,5 +1,5 @@
 import JsonLd from "@/components/JsonLd";
-import { ADDRESS, breadcrumbLd, pageMeta } from "@/lib/site";
+import { ADDRESS, breadcrumbLd, pageMeta, PHONE, EMAIL } from "@/lib/site";
 import type { Metadata } from "next";
 import DemoForm from "@/components/DemoForm";
 import PageHero from "@/components/PageHero";
@@ -21,9 +21,9 @@ export default function ContactPage() {
             <div id="contact">
               <h2 className="mb-4 text-lg font-semibold text-heading">Talk to our team</h2>
               <address className="leading-[1.8] text-muted not-italic">
-                <span className="ph">[Phone]</span>
+                <a className="no-underline hover:text-accent" href={PHONE.href}>{PHONE.display}</a>
                 <br />
-                <span className="ph">[Email]</span>
+                <a className="no-underline hover:text-accent" href={`mailto:${EMAIL}`}>{EMAIL}</a>
                 <br />
                 {ADDRESS}
               </address>
