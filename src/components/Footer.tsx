@@ -41,11 +41,9 @@ export default function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`Curengo on ${s.label}`}
-                    className={`grid size-10 place-items-center rounded-full border no-underline transition-colors hover:text-white ${s.color}`}
+                    className={`grid size-10 place-items-center text-white no-underline transition-[translate,opacity] hover:-translate-y-0.5 hover:opacity-90 ${s.tile}`}
                   >
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="size-[1.125rem]">
-                      {s.icon}
-                    </svg>
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={s.glyph}><path d={s.path} /></svg>
                   </a>
                 </li>
               ))}
