@@ -23,17 +23,18 @@ export const ROLES = [
   {id:'doctor',  label:'Doctor',         icon:'doctor',   at:157.5}
 ];
 export const INTENTS = {
-  RMIS:{gateway:'RMIS', hub:'curengo', primary:['doctor','nurse','physio','diet','curengo'], context:['pharmacy','patient'], stages:[
+  RMIS:{gateway:'RMIS', hub:'curengo', primary:['doctor','nurse','physio','diet','curengo','pharmacy','patient','partner'], context:[], stages:[
     {label:'Assess',    route:['doctor','curengo','physio']},
     {label:'Plan',      route:['physio','curengo','nurse']},
     {label:'Nourish',   route:['diet','curengo','nurse']},
     {label:'Discharge', route:['nurse','curengo','doctor']}]},
-  PARTNER:{gateway:'Partner app', hub:'curengo', primary:['partner','curengo','doctor','patient'], context:['physio'], stages:[
+  PARTNER:{gateway:'Partner app', hub:'curengo', primary:['partner','curengo','doctor','patient'], context:[], stages:[
     {label:'Refer',  route:['partner','curengo','doctor']},
     {label:'Follow', route:['patient','curengo','partner']},
     {label:'Return', route:['doctor','curengo','partner']}]},
-  PATIENT:{gateway:'Patient app', hub:'curengo', primary:['patient','curengo','physio','diet'], context:['doctor'], stages:[
-    {label:'Exercise', route:['physio','curengo','patient']},
-    {label:'Eat well', route:['diet','curengo','patient']},
-    {label:'Report',   route:['patient','curengo','physio']}]}
+  // Patient app: everyone except Curengo, with direct routes (no Curengo hub in between)
+  PATIENT:{gateway:'Patient app', hub:'patient', primary:['patient','partner','physio','pharmacy','diet','nurse','doctor'], context:[], stages:[
+    {label:'Exercise', route:['physio','patient']},
+    {label:'Eat well', route:['diet','patient']},
+    {label:'Report',   route:['patient','physio']}]}
 };

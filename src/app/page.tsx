@@ -7,6 +7,7 @@ import Hero from "@/components/sections/Hero";
 import Integrations from "@/components/sections/Integrations";
 import PlatformModules from "@/components/sections/PlatformModules";
 import Solutions from "@/components/sections/Solutions";
+import Usp from "@/components/sections/Usp";
 import { softwareLd } from "@/lib/site";
 
 // Panels in the order of the client's copy doc (Nov 2026), plus the ABDM section that replaced the /abdm page
@@ -15,13 +16,15 @@ export default function HomePage() {
     <>
       <JsonLd data={softwareLd} />
       <Hero />
+      {/* USP numbers, shown right below the hero (client ask, Dec 2026) */}
+      <Usp />
       <Solutions />
       <PlatformModules />
       <AiFeatures />
       <Apps />
       <Integrations />
       <Abdm />
-      {/* Testimonials hidden until Curengo sends real quotes: add back `<Testimonials />` (components/sections/Testimonials.tsx) */}
+      {/* Testimonials hidden until Curengo sends real quotes: `<Testimonials />` (components/sections/Testimonials.tsx) went here */}
       <GetStarted />
     </>
   );
