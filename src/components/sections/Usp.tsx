@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-// Home, right below the hero: the two headline numbers (client ask, Dec 2026).
+// Home, right after the ABDM section: the two headline numbers (client ask, Dec 2026).
 // Layout follows the reference the user sent: two tinted halves split on a diagonal, a stat on each side,
 // a tilted dashboard + phone in the middle (real Curengo screens), and a small legend underneath.
 // Purple = medical side, teal = patient side (Curengo's two brand colours).
@@ -34,7 +34,7 @@ export default function Usp() {
             <br />
             <span className="whitespace-nowrap">One connected ecosystem.</span>
           </h2>
-          <p className="mt-4 text-[1.0625rem] leading-[1.7] text-muted">Bringing medical expertise and patient care closer together.</p>
+          <p className="mt-4 text-[1.0625rem] leading-[1.7] text-muted">Bringing medical expertise and patient care closer together, and counting.</p>
         </div>
 
         {/* the stage: purple half / teal half on a diagonal */}
@@ -54,7 +54,7 @@ export default function Usp() {
             <path d="M542 0Q652 112 747 27M562 0Q662 92 757 7M582 0Q672 72 767-13" stroke="var(--brand-teal)" strokeOpacity=".35" />
           </svg>
 
-          <Stat side="medical" kicker="Medical expertise" value="500" label="Medical Professionals" line="Knowledge at the heart of care." />
+          <Stat side="medical" kicker="Medical expertise" value="575+" label="Medical Professionals" line="Knowledge at the heart of care." />
 
           {/* the real screens: RMIS dashboard + patient app, tilted, cut off by the stage edge */}
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 max-[860px]:inset-x-0 max-[860px]:top-[13rem] max-[860px]:bottom-auto max-[860px]:h-[24rem]">
@@ -69,7 +69,7 @@ export default function Usp() {
             </div>
           </div>
 
-          <Stat side="patient" kicker="Patient care" value="4,000" label="Patients" line="People at the centre of it all." />
+          <Stat side="patient" kicker="Patient care" value="4,850+" label="Patients" line="People at the centre of it all." />
         </div>
 
         <ul className="m-0 mt-5 flex list-none justify-center gap-8 p-0 text-sm text-muted">

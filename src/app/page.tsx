@@ -16,14 +16,14 @@ export default function HomePage() {
     <>
       <JsonLd data={softwareLd} />
       <Hero />
-      {/* USP numbers, shown right below the hero (client ask, Dec 2026) */}
-      <Usp />
       <Solutions />
       <PlatformModules />
       <AiFeatures />
       <Apps />
       <Integrations />
       <Abdm />
+      {/* USP numbers, right after the ABDM section (client ask, Dec 2026) */}
+      <Usp />
       {/* Testimonials hidden until Curengo sends real quotes: `<Testimonials />` (components/sections/Testimonials.tsx) went here */}
       <GetStarted />
     </>
