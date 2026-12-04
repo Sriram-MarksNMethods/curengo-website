@@ -41,7 +41,7 @@ export default function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`Curengo on ${s.label}`}
-                    className="grid size-10 place-items-center rounded-full border border-line text-muted no-underline transition-colors hover:border-accent hover:text-accent"
+                    className={`grid size-10 place-items-center rounded-full border no-underline transition-colors hover:text-white ${s.color}`}
                   >
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="size-[1.125rem]">
                       {s.icon}

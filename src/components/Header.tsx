@@ -140,7 +140,7 @@ export default function Header() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={s.label}
-                className="cta-soft grid size-12 place-items-center rounded-full border border-white/25 text-white no-underline"
+                className={`cta-soft grid size-12 place-items-center rounded-full text-white no-underline ${s.fill}`}
               >
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="size-5">
                   {s.icon}
